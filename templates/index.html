@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page metadata, local stylesheet and external font. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Control System</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        
+        <!-- Project heading and engine status indicator. -->
+        <header class="app-header">
+            <div class="logo-area">
+                <h1>MOUSE <span class="highlight">EXT</span></h1>
+                <p class="subtitle">hand gestures and vision control system </p>
+            </div>
+            <div class="status-indicator">
+                <div class="pulse-dot" id="pulse-dot"></div>
+                <span id="connection-status" class="status-text">SYSTEM OFFLINE</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <!-- Live MJPEG preview, initially hidden until the engine starts. -->
+            <section class="video-section">
+                <div class="video-wrapper">
+                    <div class="corner-bracket top-left"></div>
+                    <div class="corner-bracket top-right"></div>
+                    <div class="corner-bracket bottom-left"></div>
+                    <div class="corner-bracket bottom-right"></div>
+                    
+                    <div id="video-placeholder" class="placeholder-text">
+                        <span>AWAITING START</span>
+                    </div>
+                    <img id="video-stream" src="" alt="Live Feed" style="display: none;">
+                </div>
+            </section>
+
+            <!-- Tracking mode, smoothing and engine controls. -->
+            <aside class="controls-section">
+                
+                <div class="control-card">
+                    <h3>Tracking Modality</h3>
+                    <div class="custom-radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="tracking-mode" value="iris" checked>
+                            <span class="card-content">👁️ Iris Tracking</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="tracking-mode" value="hand">
+                            <span class="card-content">✋ Hand Gestures</span>
+                        </label>
+                        <!-- Neural BCI is a work-in-progress option, not an implemented tracking mode. -->
+                        <label class="radio-card disabled-card" title="Requires Hardware">
+                            <input type="radio" name="tracking-mode" value="mind">
+                            <span class="card-content">🧠 Neural BCI (WIP)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <h3>Pointer Dynamics</h3>
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <span>Smoothing Factor</span>
+                            <span id="smooth-val" class="value-badge">12</span>
+                        </div>
+                        <input type="range" id="smoothing" class="cyber-slider" min="1" max="25" value="12">
+                        <div class="slider-labels">
+                            <span>Raw (Jittery)</span>
+                            <span>Smooth (Laggy)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button id="start-engine-btn" class="cyber-btn primary">
+                        START ENGINE
+                    </button>
+                </div>
+                
+            </aside>
+        </main>
+    </div>
+
+    <!-- Load the dashboard event handlers after the HTML elements exist. -->
+    <script src="static/js/app.js"></script>
+</body>
+</html>

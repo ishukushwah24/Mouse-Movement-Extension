@@ -1,0 +1,295 @@
+/* Theme tokens: shared colors for the dashboard and status indicators. */
+:root {
+    --bg-color: #0b0f19;
+    --glass-bg: rgba(20, 25, 40, 0.6);
+    --glass-border: rgba(88, 166, 255, 0.2);
+    --primary: #58a6ff;
+    --primary-glow: rgba(88, 166, 255, 0.5);
+    --danger: #f85149;
+    --danger-glow: rgba(248, 81, 73, 0.5);
+    --success: #3fb950;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+}
+
+/* Global reset and typography. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rajdhani', sans-serif; /* High-tech font */
+}
+
+/* Center the dashboard against a dark gradient background. */
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(88, 166, 255, 0.05), transparent 25%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main translucent panel with blur, border and shadow. */
+.glass-container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.highlight { color: var(--primary); }
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.pulse-dot.active {
+    background: var(--success);
+    box-shadow: 0 0 15px var(--success);
+    animation: pulse 2s infinite;
+}
+
+/* Animate the online status indicator. */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(63, 185, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+}
+
+.status-text {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+/* Video Section */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.corner-bracket {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--primary);
+    z-index: 10;
+    opacity: 0.7;
+}
+.top-left { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+.top-right { top: 15px; right: 15px; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 15px; left: 15px; border-right: none; border-top: none; }
+.bottom-right { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+.placeholder-text {
+    color: var(--danger);
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+#video-stream { width: 100%; height: 100%; object-fit: cover; }
+
+/* Control Cards */
+.control-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.control-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 5px;
+}
+
+/* Custom Radio Buttons */
+.custom-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-card input { display: none; }
+
+.card-content {
+    display: block;
+    padding: 12px 15px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.radio-card input:checked + .card-content {
+    background: rgba(88, 166, 255, 0.15);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 10px var(--primary-glow);
+    color: #fff;
+}
+
+.radio-card:hover:not(.disabled-card) .card-content {
+    border-color: var(--primary);
+}
+
+.disabled-card .card-content {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+/* Sliders */
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.value-badge {
+    background: var(--primary);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.cyber-slider {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+}
+
+.cyber-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* Buttons */
+.cyber-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.cyber-btn.primary {
+    background: transparent;
+    color: var(--success);
+    border: 2px solid var(--success);
+    box-shadow: 0 0 10px rgba(63, 185, 80, 0.2);
+}
+
+.cyber-btn.primary:hover {
+    background: rgba(63, 185, 80, 0.1);
+    box-shadow: 0 0 20px rgba(63, 185, 80, 0.4);
+}
+
+.cyber-btn.danger {
+    background: rgba(248, 81, 73, 0.1);
+    color: var(--danger);
+    border: 2px solid var(--danger);
+}
+
+.cyber-btn.danger:hover {
+    background: rgba(248, 81, 73, 0.2);
+    box-shadow: 0 0 20px rgba(248, 81, 73, 0.4);
+}
+
+/* Responsive layout: stack video and controls on narrow screens. */
+@media (max-width: 900px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .glass-container { padding: 15px; border-radius: 0; border: none; }
+    body { padding: 0; align-items: flex-start; }
+}
